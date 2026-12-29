@@ -58,7 +58,15 @@ public final class FeastConsumptionGameTests {
         helper.assertValueEqual(snapshot.nutrition(), 2, "per-bite nutrition");
         helper.assertTrue(Math.abs(snapshot.saturation() - 1.6F) < 0.001F, "per-bite saturation mismatch");
         helper.assertValueEqual(snapshot.effects().size(), 1, "potion effect group count");
-        helper.assertValueEqual(snapshot.effects().getFirst().effects().size(), 1, "potion effect count");
+        var group = snapshot.effects().getFirst();
+        helper.assertValueEqual(group.probability(), 1.0F, "potion effect probability");
+        helper.assertValueEqual(group.effects().size(), 2, "potion effect count");
+        helper.assertTrue(group.effects().stream().anyMatch(effect ->
+                MobEffects.FIRE_RESISTANCE.is(effect.id()) && effect.duration() == 1600),
+                "Missing per-bite fire resistance");
+        helper.assertTrue(group.effects().stream().anyMatch(effect ->
+                MobEffects.RESISTANCE.is(effect.id()) && effect.duration() == 2000),
+                "Missing per-bite resistance");
         helper.succeed();
     }
 
@@ -112,7 +120,8 @@ public final class FeastConsumptionGameTests {
         helper.assertValueEqual(player.getFoodData().getFoodLevel(), 4, "stacked nutrition");
         helper.assertTrue(Math.abs(player.getFoodData().getSaturationLevel() - 3.2F) < 0.001F,
                 "stacked saturation mismatch");
-        assertEffectDuration(helper, player.getEffect(MobEffects.HASTE), 2400, "haste");
+        assertEffectDuration(helper, player.getEffect(MobEffects.FIRE_RESISTANCE), 3200, "fire resistance");
+        assertEffectDuration(helper, player.getEffect(MobEffects.RESISTANCE), 4000, "resistance");
         helper.assertTrue(remainder.is(KHItems.WOODEN_PLATE), "eating did not return the wooden plate");
         helper.assertTrue(!remainder.has(KHDataComponents.CUSTOM_FEAST), "returned plate still contains feast data");
         helper.succeed();
@@ -172,7 +181,8 @@ public final class FeastConsumptionGameTests {
                 "non-nutritional item ingredient added nutrition");
         helper.assertTrue(Math.abs(player.getFoodData().getSaturationLevel() - 1.6F) < 0.001F,
                 "non-nutritional item ingredient added saturation");
-        assertEffectDuration(helper, player.getEffect(MobEffects.HASTE), 1200, "haste");
+        assertEffectDuration(helper, player.getEffect(MobEffects.FIRE_RESISTANCE), 1600, "fire resistance");
+        assertEffectDuration(helper, player.getEffect(MobEffects.RESISTANCE), 2000, "resistance");
         helper.succeed();
     }
 
@@ -289,7 +299,7 @@ public final class FeastConsumptionGameTests {
                 "non-nutritional block ingredient added nutrition");
         helper.assertTrue(player.getFoodData().getSaturationLevel() == 0.0F,
                 "non-nutritional block ingredient added saturation");
-        helper.assertTrue(player.getEffect(MobEffects.HASTE) == null,
+        helper.assertTrue(!player.hasEffect(MobEffects.FIRE_RESISTANCE) && !player.hasEffect(MobEffects.RESISTANCE),
                 "non-nutritional block ingredient applied an effect");
         helper.succeed();
     }

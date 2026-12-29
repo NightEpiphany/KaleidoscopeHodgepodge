@@ -6,18 +6,20 @@ import com.moigferdsrte.kaleidoscopehodgepodge.inventory.LunchBoxMenu;
 import com.moigferdsrte.kaleidoscopehodgepodge.network.SelectLunchBoxIngredientPayload;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 @Environment(EnvType.CLIENT)
 public final class LunchBoxScreen extends AbstractContainerScreen<LunchBoxMenu> {
@@ -43,7 +45,9 @@ public final class LunchBoxScreen extends AbstractContainerScreen<LunchBoxMenu> 
     }
 
     @Override
-    protected void slotClicked(@NonNull Slot slot, int slotId, int buttonNum, @NonNull ContainerInput containerInput) {
+    protected void slotClicked(@Nullable SlotWidget slotWidget, int slotId, int buttonNum,
+                               @NonNull ContainerInput containerInput) {
+        Slot slot = slotWidget == null ? null : slotWidget.slot();
         if (slot != null && slot.index < LunchBoxMenu.BOX_SLOT_COUNT
                 && menu.getCarried().isEmpty() && containerInput != ContainerInput.QUICK_CRAFT) {
             int selected = menu.hasProjectedItem(slot.index) ? slot.index : -1;
@@ -55,27 +59,23 @@ public final class LunchBoxScreen extends AbstractContainerScreen<LunchBoxMenu> 
             }
             return;
         }
-        super.slotClicked(slot, slotId, buttonNum, containerInput);
+        super.slotClicked(slotWidget, slotId, buttonNum, containerInput);
     }
 
     @Override
-    public void extractBackground(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos, topPos,
+    public void extractBackground(final @NonNull GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos,
                 0.0F, 0.0F, imageWidth, imageHeight, 256, 256);
     }
 
     @Override
-    public void extractContents(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractContents(graphics, mouseX, mouseY, partialTick);
+    public void extractContents(@NonNull GuiGraphicsExtractor graphics) {
+        super.extractContents(graphics);
         int selected = menu.selectedSlot();
         if (selected >= 0) {
-            int slotX = leftPos + 26 + (selected % 5) * 18;
-            int slotY = topPos + 17 + (selected / 5) * 18;
-            graphics.fill(RenderPipelines.GUI, slotX, slotY, slotX + 18, slotY + 1, 0xFFFFFFFF);
-            graphics.fill(RenderPipelines.GUI, slotX, slotY + 17, slotX + 18, slotY + 18, 0xFFFFFFFF);
-            graphics.fill(RenderPipelines.GUI, slotX, slotY, slotX + 1, slotY + 18, 0xFFFFFFFF);
-            graphics.fill(RenderPipelines.GUI, slotX + 17, slotY, slotX + 18, slotY + 18, 0xFFFFFFFF);
+            Slot slot = menu.getSlot(selected);
+            graphics.outline(leftPos + slot.x - 1, topPos + slot.y - 1, 18, 18, 0xFFFFFFFF);
         }
         graphics.item(menu.previewStack(), leftPos + 134, topPos + 35);
         updateModeButton();

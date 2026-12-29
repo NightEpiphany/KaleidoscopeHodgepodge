@@ -14,4 +14,4 @@ pluginManagement {
 }
 
 // Title for the project
-rootProject.name = "KH-26.3-fabric"
+rootProject.name = "KH-${providers.gradleProperty("minecraft_version").get()}-fabric"

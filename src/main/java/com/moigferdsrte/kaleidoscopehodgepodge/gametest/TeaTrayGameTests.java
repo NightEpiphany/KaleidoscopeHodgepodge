@@ -160,7 +160,8 @@ public final class TeaTrayGameTests {
         TeaTrayBlockEntity tray = place(helper);
         tray.insert(tea(TeacupRegistry.OOLONG), 0);
         tray.insert(tea(TeacupRegistry.FLOWER_TEA), 1);
-        List<ItemStack> drops = Block.getDrops(tray.getBlockState(), helper.getLevel(), tray.getBlockPos(), tray);
+        List<ItemStack> drops = Block.getDrops(tray.getBlockState(), helper.getLevel(), tray.getBlockPos(),
+                tray, null, ItemStack.EMPTY);
         helper.assertValueEqual(drops.size(), 3, "drop count");
         helper.assertValueEqual(drops.stream().filter(stack -> stack.is(KHItems.TEA_TRAY))
                 .mapToInt(ItemStack::getCount).sum(), 1, "tray drop count");
@@ -247,7 +248,8 @@ public final class TeaTrayGameTests {
                 helper.getLevel().registryAccess(), saved));
         helper.assertValueEqual(tray.cups().getFirst().slot(), 2, "empty cup slot not preserved");
         helper.assertTrue(tray.cups().getFirst().tea().is(ModItems.EMPTY_CUP), "empty cup not preserved");
-        List<ItemStack> drops = Block.getDrops(tray.getBlockState(), helper.getLevel(), tray.getBlockPos(), tray);
+        List<ItemStack> drops = Block.getDrops(tray.getBlockState(), helper.getLevel(), tray.getBlockPos(),
+                tray, null, ItemStack.EMPTY);
         helper.assertValueEqual(drops.stream().filter(stack -> stack.is(ModItems.EMPTY_CUP))
                 .mapToInt(ItemStack::getCount).sum(), 1, "empty cup drop count");
 

@@ -67,7 +67,7 @@ public final class TeaTrayBlock extends HorizontalDirectionalBlock implements En
         if (!tray.canInsert(slot)) return InteractionResult.CONSUME;
         if (!level.isClientSide() && tray.insert(stack, slot)) {
             if (!player.isCreative()) stack.shrink(1);
-            level.playSound(null, pos, soundType.getPlaceSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+            state.getSounds(level).placeSound().ifPresent(s -> level.playSound(null, pos, s, SoundSource.BLOCKS, 1.0F, 1.0F));
             level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
         }
         return InteractionResult.SUCCESS;
@@ -97,7 +97,7 @@ public final class TeaTrayBlock extends HorizontalDirectionalBlock implements En
             if (!tray.hasCup(slot)) return InteractionResult.PASS;
             if (!level.isClientSide()) {
                 player.setItemInHand(InteractionHand.MAIN_HAND, tray.removeAt(slot));
-                level.playSound(null, pos, soundType.getBreakSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+                state.getSounds(level).breakSound().ifPresent(s -> level.playSound(null, pos, s, SoundSource.BLOCKS, 1.0F, 1.0F));
                 level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
             }
             return InteractionResult.SUCCESS;
@@ -106,7 +106,7 @@ public final class TeaTrayBlock extends HorizontalDirectionalBlock implements En
             ItemStack tea = tray.removeFirst();
             if (!TeaTrayBlockEntity.isTea(tea)) {
                 returnCup(level, pos, player, tea);
-                level.playSound(null, pos, soundType.getBreakSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+                state.getSounds(level).breakSound().ifPresent(s -> level.playSound(null, pos, s, SoundSource.BLOCKS, 1.0F, 1.0F));
                 level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
                 return InteractionResult.SUCCESS;
             }
@@ -170,7 +170,7 @@ public final class TeaTrayBlock extends HorizontalDirectionalBlock implements En
 
     @Override
     public @NonNull FluidState getFluidState(@NonNull BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override

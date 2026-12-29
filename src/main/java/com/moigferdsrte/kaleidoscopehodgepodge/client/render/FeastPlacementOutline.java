@@ -21,8 +21,8 @@ import com.moigferdsrte.kaleidoscopehodgepodge.init.PackingIngredients;
 import com.mojang.math.Axis;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -38,6 +38,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.joml.Vector3f;
 
 /** 使用深蓝容器空间与黑色材料尺寸描边辅助精确放置。 */
@@ -60,7 +61,7 @@ public final class FeastPlacementOutline {
         LevelRenderEvents.BEFORE_BLOCK_OUTLINE.register(FeastPlacementOutline::render);
     }
 
-    private static boolean render(LevelRenderContext context, BlockOutlineRenderState outline) {
+    private static boolean render(LevelSubmitContext context, BlockOutlineRenderState outline) {
         PREVIEW_ROTATION.beginFrame();
         PREVIEW_POSITION.beginFrame();
         Minecraft minecraft = Minecraft.getInstance();
@@ -135,7 +136,7 @@ public final class FeastPlacementOutline {
         return false;
     }
 
-    private static void renderPreview(LevelRenderContext context, Minecraft minecraft,
+    private static void renderPreview(LevelSubmitContext context, Minecraft minecraft,
                                       BlockPos origin, BaggedIngredient ingredient,
                                       PlacedIngredient placement, long now) {
         float alpha = (float) GeneralConfig.snapshot().placementPreviewAlpha();
@@ -166,7 +167,7 @@ public final class FeastPlacementOutline {
         return now;
     }
 
-    private static void renderAnimatedPlacementOutline(LevelRenderContext context,
+    private static void renderAnimatedPlacementOutline(LevelSubmitContext context,
                                                        PlacedIngredient placement,
                                                        long now) {
         double offsetX = (PREVIEW_POSITION.x() - placement.x()) / 16.0;
@@ -185,7 +186,7 @@ public final class FeastPlacementOutline {
         context.poseStack().popPose();
     }
 
-    private static void submitShapeOutline(LevelRenderContext context, net.minecraft.world.phys.shapes.VoxelShape shape,
+    private static void submitShapeOutline(LevelSubmitContext context, VoxelShape shape,
                                            int color, float lineWidth) {
         context.submitNodeCollector().submitCustomGeometry(context.poseStack(), OUTLINE,
                 (pose, vertexConsumer) -> {

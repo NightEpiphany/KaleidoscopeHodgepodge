@@ -212,7 +212,7 @@ public final class DishNameGameTests {
     }
 
     private static ItemStack drop(GameTestHelper helper, BlockPos pos) {
-        return Block.getDrops(helper.getLevel().getBlockState(pos), helper.getLevel(), pos, feast(helper, pos)).getFirst();
+        return Block.getDrops(helper.getLevel().getBlockState(pos), helper.getLevel(), pos, feast(helper, pos), null, ItemStack.EMPTY).getFirst();
     }
 
     private static void reload(GameTestHelper helper, BlockPos pos) {

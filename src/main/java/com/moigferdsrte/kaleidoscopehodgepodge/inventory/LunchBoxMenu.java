@@ -349,7 +349,7 @@ public final class LunchBoxMenu extends AbstractContainerMenu {
 
     private static final class LunchBoxSlot extends Slot {
         private LunchBoxSlot(Container container, int slot, int x, int y) {
-            super(container, slot, x, y);
+            super(container, slot, x, y, Section.CONTAINER);
         }
 
         @Override

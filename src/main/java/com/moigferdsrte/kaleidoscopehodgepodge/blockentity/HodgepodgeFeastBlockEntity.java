@@ -16,7 +16,7 @@ import com.moigferdsrte.kaleidoscopehodgepodge.init.KHBlocks;
 import com.moigferdsrte.kaleidoscopehodgepodge.init.PackingIngredients;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
@@ -64,6 +64,7 @@ public class HodgepodgeFeastBlockEntity extends BlockEntity {
     private int placementAnimationIndex = -1;
     private long placementAnimationStartedAt;
     private HodgepodgeRecipeData lockedRecipe;
+    @SuppressWarnings("all")
     private Optional<Component> dishName = Optional.empty();
     private int recipeIndex;
     /** Sorted recipe targets cached while a container is locked. */
@@ -436,7 +437,7 @@ public class HodgepodgeFeastBlockEntity extends BlockEntity {
     }
 
     @Override
-    public @NonNull CompoundTag getUpdateTag(HolderLookup.@NonNull Provider registries) {
+    public @NonNull CompoundTag getUpdateTag(HolderGetter.@NonNull Provider registries) {
         return saveWithoutMetadata(registries);
     }
 

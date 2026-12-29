@@ -1,9 +1,9 @@
 package com.moigferdsrte.kaleidoscopehodgepodge.config;
 
 import com.moigferdsrte.kaleidoscopehodgepodge.KaleidoscopeHodgepodge;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-import fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents;
-import net.neoforged.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import org.jetbrains.annotations.Contract;
 
 public final class ConfigManager {
@@ -17,7 +17,7 @@ public final class ConfigManager {
         started = true;
         ModConfigEvents.loading(KaleidoscopeHodgepodge.MOD_ID).register(ConfigManager::reload);
         ModConfigEvents.reloading(KaleidoscopeHodgepodge.MOD_ID).register(ConfigManager::reload);
-        ConfigRegistry.INSTANCE.register(KaleidoscopeHodgepodge.MOD_ID, ModConfig.Type.COMMON,
+        ConfigRegistry.INSTANCE.register(KaleidoscopeHodgepodge.MOD_ID, ModConfig.Type.LOCAL,
                 GeneralConfig.COMMON_SPEC, COMMON_FILE);
         ConfigRegistry.INSTANCE.register(KaleidoscopeHodgepodge.MOD_ID, ModConfig.Type.CLIENT,
                 GeneralConfig.CLIENT_SPEC, CLIENT_FILE);
@@ -28,7 +28,7 @@ public final class ConfigManager {
 
     private static void reload(ModConfig config) {
         if (config.getType() == ModConfig.Type.CLIENT) GeneralConfig.reloadClient();
-        else if (config.getType() == ModConfig.Type.COMMON) GeneralConfig.reloadCommon();
+        else if (config.getType() == ModConfig.Type.LOCAL) GeneralConfig.reloadCommon();
         KaleidoscopeHodgepodge.LOGGER.info("Reloaded {}: {}", config.getFileName(), describe());
     }
 

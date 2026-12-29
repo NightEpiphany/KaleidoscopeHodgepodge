@@ -6,13 +6,10 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.NonNull;
-
-import java.util.Optional;
 
 @Environment(EnvType.CLIENT)
 public final class ClientLunchBoxTooltip implements ClientTooltipComponent {
@@ -71,13 +68,13 @@ public final class ClientLunchBoxTooltip implements ClientTooltipComponent {
 
         int barY = y + (selectedStack.isEmpty() ? ROW_HEIGHT : ROW_HEIGHT * 2) + PROGRESS_MARGIN_Y;
         int barX = x + (width - PROGRESS_WIDTH) / 2;
-        graphics.fill(RenderPipelines.GUI, barX, barY,
+        graphics.fill(barX, barY,
                 barX + PROGRESS_WIDTH, barY + PROGRESS_HEIGHT, PROGRESS_BORDER_COLOR);
-        graphics.fill(RenderPipelines.GUI, barX + 1, barY + 1,
+        graphics.fill(barX + 1, barY + 1,
                 barX + PROGRESS_WIDTH - 1, barY + PROGRESS_HEIGHT - 1, PROGRESS_BACKGROUND_COLOR);
         int fillWidth = Math.round(PROGRESS_FILL_WIDTH * percent / 100.0F);
         if (fillWidth > 0) {
-            graphics.fill(RenderPipelines.GUI, barX + 1, barY + 1,
+            graphics.fill(barX + 1, barY + 1,
                     barX + 1 + fillWidth, barY + PROGRESS_HEIGHT - 1, progressColor());
         }
         graphics.centeredText(font, Component.literal(percent + "%"),

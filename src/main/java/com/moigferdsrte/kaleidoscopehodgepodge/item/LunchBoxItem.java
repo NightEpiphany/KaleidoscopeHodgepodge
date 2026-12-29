@@ -91,9 +91,7 @@ public final class LunchBoxItem extends Item {
 
     @SuppressWarnings("UnnecessaryDefault")
     public static int colorFor(DyeColor color) {
-        if (color == null) return DEFAULT_COLOR;
-        if (!isVanillaColor(color))
-            return color.getTextColor();
+        if (color == null || !isVanillaColor(color)) return DEFAULT_COLOR;
         return switch (color) {
             case WHITE -> 16777215;      // #FFFFFF
             case ORANGE -> 16747044;     // #FF8A24

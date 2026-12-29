@@ -12,10 +12,14 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.item.ClientItem;
+import net.minecraft.client.renderer.item.EmptyModel;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -29,6 +33,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Environment(EnvType.CLIENT)
@@ -47,6 +52,21 @@ public final class TeaTrayBlockEntityRenderer implements BlockEntityRenderer<Tea
 
     public TeaTrayBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
         resolver = context.itemModelResolver();
+    }
+
+    public static void registerOptionalCupModels() {
+        Set<Identifier> unavailable = HashSet.newHashSet(KCH_CUP_MODELS.size() + KE_CUP_MODELS.size());
+        if (!FabricLoader.getInstance().isModLoaded(Compat.KCH)) {
+            KCH_CUP_MODELS.forEach(name -> unavailable.add(KaleidoscopeHodgepodge.id(TEA_LOC_PREFIX + name)));
+        }
+        if (!FabricLoader.getInstance().isModLoaded(Compat.KE)) {
+            KE_CUP_MODELS.forEach(name -> unavailable.add(KaleidoscopeHodgepodge.id(TEA_LOC_PREFIX + name)));
+        }
+        if (unavailable.isEmpty()) return;
+
+        // Skip texture dependencies for cups supplied by absent add-ons.
+        ModelLoadingPlugin.register(plugin -> plugin.modifyItemModelOnLoad().register((model, context) ->
+                unavailable.contains(context.itemId()) ? new ClientItem(new EmptyModel.Unbaked(), model.properties()) : model));
     }
 
     @Override

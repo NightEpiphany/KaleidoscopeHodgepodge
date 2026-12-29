@@ -9,10 +9,11 @@ loom {
 	runs {
 		register("gametest") {
 			server()
-			name = "Fabric GameTest"
-			runDir = "build/gametest"
-			vmArg("-Dfabric-api.gametest")
-			vmArg("-Dfabric-api.gametest.report-file=${layout.buildDirectory.file("gametest-results.xml").get().asFile.absolutePath}")
+			displayName.set("Fabric GameTest")
+			runDirectory.set(layout.buildDirectory.dir("gametest"))
+			systemProperties.put("fabric-api.gametest", "true")
+			systemProperties.put("fabric-api.gametest.report-file",
+				layout.buildDirectory.file("gametest-results.xml").map { it.asFile.absolutePath })
 		}
 	}
 }
@@ -65,13 +66,11 @@ dependencies {
 	implementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
 	// Kaleidoscope Cookery declares this as a required runtime dependency.
 	implementation("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${providers.gradleProperty("forge_config_api_version").get()}")
-	implementation("mezz.jei:jei-${providers.gradleProperty("jei_version").get()}")
-	implementation("curse.maven:kaleidoscopechinesefood-refabricated-1674961:9383649")
-	implementation("curse.maven:kaleidoscope-world-liquor-refabricated-1693193:9381306")
+	runtimeOnly("mezz.jei:jei-${providers.gradleProperty("jei_version").get()}")
+	implementation("curse.maven:kaleidoscopechinesefood-refabricated-1674961:10622285")
+	implementation("curse.maven:kaleidoscope-world-liquor-refabricated-1693193:10681036")
 	testImplementation("org.junit.jupiter:junit-jupiter:5.12.2")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-	// Mezz config
-	implementation("maven.modrinth:7tEfOcA7:7KlSXRjC")
 }
 
 tasks.test {

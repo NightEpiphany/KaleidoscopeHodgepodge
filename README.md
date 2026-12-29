@@ -3,7 +3,7 @@
 
 [English](#english-version) | [简体中文](#chinese-version)
 
-![Minecraft](https://img.shields.io/badge/Minecraft-Java%201.21.1|%2026.1.2|%2026.2|%2026.3-brightgreen)
+![Minecraft](https://img.shields.io/badge/Minecraft-Java%201.21.1|%2026.x-brightgreen)
 ![Fabric](https://img.shields.io/badge/Loader-Fabric|%20Neoforge-orange)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
@@ -19,8 +19,10 @@ Collect ingredient models with Wrapping Bags, place them freely on plates and so
 
 ### Requirements
 
-- Forge Config Api
-- Kaleidoscope: Cookery
+- Minecraft Java Edition 26.4.1 (Fabric)
+- Fabric Loader 0.20.0 or newer and Fabric API 0.170 or newer
+- Forge Config API Port 26.4.4 or newer
+- Kaleidoscope: Cookery 1.8.0 or newer
 - Java 25 or newer
 
 ### Getting Ingredients
@@ -141,10 +143,11 @@ Use `/hodgepodge export` while holding a custom dish to receive a clickable chat
 
 ### 前置需求
 
-- Minecraft Java Edition
-- Fabric Loader 0.19.3 或更高版本 / Neoforge
-- 森罗物语：厨房
-- Java 21 或更高版本
+- Minecraft Java 版 26.4.1（Fabric）
+- Fabric Loader 0.20.0 或更高版本，Fabric API 0.170 或更高版本
+- Forge Config API Port 26.4.4 或更高版本
+- 森罗物语：厨房 1.8.0 或更高版本
+- Java 25 或更高版本
 
 ### 获取材料
 
