@@ -1,6 +1,7 @@
 package com.moigferdsrte.kaleidoscopehodgepodge.mixin;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.block.food.FoodBiteBlock;
+import com.github.ysbbbbbb.kaleidoscopecookery.block.food.FoodBlock;
 import com.moigferdsrte.kaleidoscopehodgepodge.core.FoodBiteStructureService;
 import com.moigferdsrte.kaleidoscopehodgepodge.item.WrappingBagItem;
 import net.minecraft.core.BlockPos;
@@ -13,6 +14,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -22,11 +24,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.List;
 
 @Mixin(FoodBiteBlock.class)
-public class FoodBiteBlockMixin {
-    @Inject(method = "getDrops", at = @At("HEAD"), cancellable = true)
-    private void kaleidoscopeHodgepodge$suppressPackedStructureDrops(
-            BlockState state, LootParams.Builder params, CallbackInfoReturnable<List<ItemStack>> cir) {
-        if (FoodBiteStructureService.isSuppressingDrops()) cir.setReturnValue(List.of());
+public class FoodBiteBlockMixin extends FoodBlock {
+
+    @Override
+    protected @NotNull List<ItemStack> getDrops(@NotNull BlockState state, LootParams.@NotNull Builder params) {
+        if (FoodBiteStructureService.isSuppressingDrops()) return List.of();
+        return super.getDrops(state, params);
     }
 
     @Inject(method = "useWithoutItem", at = @At("HEAD"), cancellable = true)
