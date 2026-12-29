@@ -39,12 +39,12 @@
 		"kaleidoscope_chinesefood_compat.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.19.3",
+		"fabricloader": ">=0.19.5",
 		"minecraft": "~26.3",
 		"java": ">=25",
-		"fabric-api": "*",
+		"fabric-api": ">=0.169",
 		"forgeconfigapiport": "*",
-		"kaleidoscope_cookery": ">=1.5.0"
+		"kaleidoscope_cookery": ">=1.8.0"
 	},
 	"suggests": {
 		"sodium": "*",
