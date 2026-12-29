@@ -96,6 +96,9 @@ public enum PackingIngredients {
     SPICY_RABBIT_HEAD(SuitableFor.BOTH, "spicy_rabbit_head", cookeryId("spicy_rabbit_head"), new Size(8, 5, 8), 3),
     STARGAZY_PIE_BASE(SuitableFor.BOTH, "stargazy_pie_base", cookeryId("stargazy_pie"), new Size(12, 3, 12), 1),
     STARGAZY_FISH(SuitableFor.BOTH, "stargazy_fish", cookeryId("stargazy_pie"), new Size(8, 4, 8), 1),
+    ICE_CRYSTAL(SuitableFor.BOTH, "ice_crystal", cookeryId("ice_crystal_salmon_hotpot"), new Size(6, 5, 3), 1, false),
+    SALMON_CHUNK(SuitableFor.BOTH, "salmon_chunk", cookeryId("ice_crystal_salmon_hotpot"), new Size(4, 3, 3), 3),
+    LETTUCE_CHUNK(SuitableFor.BOTH, "lettuce_chunk", cookeryId("ice_crystal_salmon_hotpot"), new Size(3, 2, 2), 3),
     STUFFED_TIGER_SKIN_PEPPER(SuitableFor.BOTH, "stuffed_tiger_skin_pepper", cookeryId("stuffed_tiger_skin_pepper"), new Size(4, 5, 4), 5),
     SUSPICIOUS_STIR_FRY(SuitableFor.BOTH, "suspicious_stir_fry", cookeryId("suspicious_stir_fry"), new Size(10, 7, 10), 1),
     SWEET_AND_SOUR_ENDER_PEARL(SuitableFor.BOTH, "sweet_and_sour_ender_pearl", cookeryId("sweet_and_sour_ender_pearls"), new Size(4, 4, 4), 3),
@@ -125,7 +128,8 @@ public enum PackingIngredients {
     RICE_ROLL_WHITE_SAUCE_DECO(SuitableFor.BOTH, "rice_roll_white_sauce_deco", chineseCookeryId("red_rice_roll"), new Size(4, 2, 4), 1, false),
     RICE_ROLL_BLACK_SAUCE_DECO(SuitableFor.BOTH, "rice_roll_black_sauce_deco", chineseCookeryId("red_rice_roll"), new Size(4, 2, 4), 1, false),
     SICHUAN_BOILED_FISH(SuitableFor.BOTH, "sichuan_boiled_fish", chineseCookeryId("sichuan_boiled_fish"), new Size(11, 1, 8), 2),
-    SICHUAN_BOILED_PORK_SLICES(SuitableFor.BOTH, "sichuan_boiled_pork_slices", chineseCookeryId("sichuan_boiled_pork_slices"), new Size(4, 1, 4), 6)
+    SICHUAN_BOILED_PORK_SLICES(SuitableFor.BOTH, "sichuan_boiled_pork_slices", chineseCookeryId("sichuan_boiled_pork_slices"), new Size(4, 1, 4), 6),
+    SU_SHAN(SuitableFor.BOTH, "su_shan", chineseCookeryId("su_shan"), new Size(10, 10, 10), 1)
     ;
 
 
@@ -306,7 +310,7 @@ public enum PackingIngredients {
      * @param y 上下轴
      * @param z 南北轴
      */
-    public record Size(int x, int y, int z){}
+    public record Size(int x, int y, int z) {}
     public record StoreUnit(Identifier str, int counts) {
         public StoreUnit(String s, int counts) {
             this(Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, s), counts);

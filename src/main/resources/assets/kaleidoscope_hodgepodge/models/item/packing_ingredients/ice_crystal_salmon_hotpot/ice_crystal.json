@@ -1,0 +1,70 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "kaleidoscope_cookery:block/ice_crystal_salmon_hotpot",
+		"particle": "kaleidoscope_cookery:block/porcelain_plate"
+	},
+	"elements": [
+		{
+			"name": "Ice crystal",
+			"from": [6.3, 0.25, 6.2],
+			"to": [8.3, 5.25, 8.2],
+			"rotation": {"angle": 9, "axis": "z", "origin": [7.3, 1.25, 7.2]},
+			"faces": {
+				"north": {"uv": [7.5, 11.5, 8.5, 14], "texture": "#0"},
+				"east": {"uv": [8.5, 11.5, 9.5, 14], "texture": "#0"},
+				"south": {"uv": [7.5, 11.5, 8.5, 14], "texture": "#0"},
+				"west": {"uv": [8.5, 11.5, 9.5, 14], "texture": "#0"},
+				"up": {"uv": [7.5, 10.5, 8.5, 11.5], "texture": "#0"},
+				"down": {"uv": [7.5, 13, 8.5, 14], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Ice crystal",
+			"from": [7.4, 0.25, 6],
+			"to": [9.4, 3.85, 8],
+			"rotation": {"angle": -32, "axis": "z", "origin": [8.4, 1.25, 7]},
+			"faces": {
+				"north": {"uv": [7.5, 11.5, 8.5, 14], "texture": "#0"},
+				"east": {"uv": [8.5, 11.5, 9.5, 14], "texture": "#0"},
+				"south": {"uv": [7.5, 11.5, 8.5, 14], "texture": "#0"},
+				"west": {"uv": [8.5, 11.5, 9.5, 14], "texture": "#0"},
+				"up": {"uv": [7.5, 10.5, 8.5, 11.5], "texture": "#0"},
+				"down": {"uv": [7.5, 13, 8.5, 14], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Ice crystal",
+			"from": [5.85, 0.25, 7.3],
+			"to": [7.85, 3.4, 9.3],
+			"rotation": {"angle": 36, "axis": "z", "origin": [6.85, 1.25, 8.3]},
+			"faces": {
+				"north": {"uv": [7.5, 11.5, 8.5, 14], "texture": "#0"},
+				"east": {"uv": [8.5, 11.5, 9.5, 14], "texture": "#0"},
+				"south": {"uv": [7.5, 11.5, 8.5, 14], "texture": "#0"},
+				"west": {"uv": [8.5, 11.5, 9.5, 14], "texture": "#0"},
+				"up": {"uv": [7.5, 10.5, 8.5, 11.5], "texture": "#0"},
+				"down": {"uv": [8.5, 13, 9.5, 14], "texture": "#0"}
+			}
+		}
+	],
+	"gui_light": "front",
+	"display": {
+		"gui": {
+			"rotation": [44, -16, 0],
+			"translation": [0, 4.5, 0],
+			"scale": [1.45, 1.45, 1.45]
+		}
+	},
+	"groups": [
+		{
+			"name": "Hotpot",
+			"origin": [8, 0, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2]
+		}
+	]
+}

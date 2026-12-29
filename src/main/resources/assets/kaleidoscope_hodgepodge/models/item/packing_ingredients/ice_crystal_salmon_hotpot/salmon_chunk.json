@@ -1,0 +1,42 @@
+{
+	"format_version": "26.4",
+	"credit": "Made with Blockbench",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "kaleidoscope_cookery:block/ice_crystal_salmon_hotpot",
+		"particle": "kaleidoscope_cookery:block/porcelain_plate"
+	},
+	"elements": [
+		{
+			"name": "Salmon",
+			"from": [6, 0, 6.5],
+			"to": [10, 2.4, 9.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0.75, 8]},
+			"faces": {
+				"north": {"uv": [0.5, 12, 2.5, 13], "texture": "#0"},
+				"east": {"uv": [3, 12, 4.5, 13], "texture": "#0"},
+				"south": {"uv": [0.5, 12, 2.5, 13], "texture": "#0"},
+				"west": {"uv": [3, 12, 4.5, 13], "texture": "#0"},
+				"up": {"uv": [0.5, 10.5, 2.5, 12], "texture": "#0"},
+				"down": {"uv": [0.5, 11, 2.5, 12.5], "texture": "#0"}
+			}
+		}
+	],
+	"gui_light": "front",
+	"display": {
+		"gui": {
+			"rotation": [24, 32, 0],
+			"translation": [0, 12, 0],
+			"scale": [1.95, 1.95, 1.95]
+		}
+	},
+	"groups": [
+		{
+			"name": "Hotpot",
+			"origin": [8, 0, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0]
+		}
+	]
+}
