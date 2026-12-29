@@ -40,7 +40,7 @@ import java.util.Set;
 public final class TeaTrayBlockEntityRenderer implements BlockEntityRenderer<TeaTrayBlockEntity, TeaTrayRenderState> {
 
     private static final Set<String> KC_CUP_MODELS = Set.of("barley_tea", "biluochun", "butter_tea",
-            "flower_tea", "mystery_tea", "oolong", "sakura_fubuki", "tieguanyin", "empty_cup");
+            "flower_tea", "mystery_tea", "oolong", "sakura_fubuki", "tieguanyin", "empty_cup", "snowcap_tea");
 
     private static final Set<String> KCH_CUP_MODELS = Set.of("hk_milk_tea", "dianhong_tea");
 
