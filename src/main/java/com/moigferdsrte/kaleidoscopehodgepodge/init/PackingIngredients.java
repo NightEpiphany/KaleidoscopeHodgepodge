@@ -82,6 +82,7 @@ public enum PackingIngredients {
     OIL_SPLASHED_FISH_TAIL(SuitableFor.BOTH, "oil_splashed_fish_tail", cookeryId("oil_splashed_fish"), new Size(6, 3, 6), 1),
     ZONGZI(SuitableFor.BOTH, "zongzi", cookeryId("zongzi_plate"), new Size(5, 6, 6), 4),
     KNIGHT_STEAK(SuitableFor.BOTH, "knight_steak", cookeryId("pan_seared_knight_steak"), new Size(8, 2, 5), 2),
+    MONSTER_MEAT(SuitableFor.BOTH, "monster_meat", cookeryId("pan_seared_monster_meat"), new Size(10, 10, 10), 1),
     SEARED_SKULL_DECO(SuitableFor.BOTH, "seared_skull_deco", cookeryId("pan_seared_knight_steak"), new Size(16, 8, 8), 1),
     RED_MUSHROOM(SuitableFor.BOTH, "red_mushroom", cookeryId("red_mushroom_pot_soup"), new Size(4, 5, 4), 2),
     SHENGJIAN_MANTOU(SuitableFor.BOTH, "shengjian_mantou", cookeryId("shengjian_mantou_plate"), new Size(5, 4, 5), 4),
