@@ -5,6 +5,7 @@
   "mixins": [
     "AnvilMenuMixin",
     "NormalRecipeRecordTransferMixin",
+    "RecipeBinderItemMixin",
     "CakeBlockMixin",
     "FoodBiteBlockMixin",
     "PlateBlockMixin",
@@ -21,7 +22,8 @@
     "client.GuiGraphicsMixin",
     "client.HumanoidModelMixin",
     "client.ItemRendererMixin",
-    "client.ModelBakeryMixin"
+    "client.ModelBakeryMixin",
+    "client.RecipeBinderPreviewMixin"
   ],
   "injectors": {
     "defaultRequire": 1
