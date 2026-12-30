@@ -101,6 +101,10 @@ How to use it? Hold the recorded recipe, then right click the corresponding cont
 
 You don't need to adjust the pos & rot for the ingredient model, it will configure them for you automatically.  
 
+You can keep recorded Hodgepodge recipes and regular recipes in the same Recipe Binder. Pick up a recipe in your inventory and right-click the binder to insert it. Hover over the binder to preview the finished dishes.
+
+Hold the binder in your main hand and left-click the air to open the recipe selector. Scroll to a recipe and left-click to confirm, or right-click to clear the selection and close the selector. With a Hodgepodge recipe selected, right-click the matching empty container to lock it. Use the same recipe again to unlock it.
+
 For Medium and Large Porcelain Plates, recording, locking, placement progress, and unlocking apply to the entire plate, regardless of which part you click. Recipes preserve ingredients across block seams and adapt Medium Plate layouts to the destination plate's facing. Every part must be empty before binding a recipe.
 
 Multi-block recipes recorded before this fix may contain incomplete contents or part-local coordinates. Record those recipes again from the original dish before copying it.
@@ -223,6 +227,10 @@ Use `/hodgepodge export` while holding a custom dish to receive a clickable chat
 该如何使用呢？ 手持已记录的菜谱，并对着对应空容器右键。 容器方块会进入锁定状态，并只接受菜谱记录的特定食材，直到配方完工（或再次菜谱右键解除）。
 
 你不必手动调整食材模型的位置和旋转角度，游戏会为你自动配置。
+
+已记录的杂烩菜谱可以和普通菜谱一起放入森罗厨房的菜谱夹。在背包中拿起菜谱，右键点击菜谱夹即可放入。将鼠标悬停在菜谱夹上可以预览成品。
+
+主手拿着菜谱夹，对空左键打开选单，滚动滚轮切换菜谱，左键确认，右键清除选择并关闭选单。选好杂烩菜谱后，右键对应的空容器即可锁定摆盘，再用同一份菜谱右键可解除锁定。
 
 中型和大型瓷盘的记录、锁定、摆放进度及解锁均作用于整盘，与点击哪一格无关。跨方块接缝的食材会保留正确位置，中型瓷盘的摆盘也会随目标盘子的朝向转换。绑定菜谱前，整盘所有格子都必须为空。
 

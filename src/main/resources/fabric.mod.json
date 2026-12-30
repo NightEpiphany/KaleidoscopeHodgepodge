@@ -31,7 +31,8 @@
 			"com.moigferdsrte.kaleidoscopehodgepodge.gametest.MultiBlockPlateGameTests",
 			"com.moigferdsrte.kaleidoscopehodgepodge.gametest.MultiBlockRecipeGameTests",
 			"com.moigferdsrte.kaleidoscopehodgepodge.gametest.RecipeAuthorGameTests",
-			"com.moigferdsrte.kaleidoscopehodgepodge.gametest.DishNameGameTests"
+			"com.moigferdsrte.kaleidoscopehodgepodge.gametest.DishNameGameTests",
+			"com.moigferdsrte.kaleidoscopehodgepodge.gametest.RecipeBinderGameTests"
 		]
 	},
 	"mixins": [
