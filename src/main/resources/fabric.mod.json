@@ -51,6 +51,7 @@
 		"sodium": "*",
 		"kaleidoscope_nether": "*",
 		"kaleidoscope_end": "*",
-		"kaleidoscope_chinesefood": "*"
+		"kaleidoscope_chinesefood": "*",
+		"kaleidoscope_sift": "*"
 	}
 }

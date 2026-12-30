@@ -1,0 +1,31 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"particle": "kaleidoscope_sift:block/plate/coral_shortcake",
+		"food": "kaleidoscope_sift:block/plate/coral_shortcake"
+	},
+	"elements": [
+		{
+			"name": "coral_shortcake",
+			"from": [6, 0, 4],
+			"to": [10, 3, 12],
+			"faces": {
+				"north": {"uv": [8, 0, 12, 3], "texture": "#food"},
+				"east": {"uv": [0, 4, 8, 7], "texture": "#food"},
+				"south": {"uv": [12, 0, 16, 3], "texture": "#food"},
+				"west": {"uv": [8, 4, 16, 7], "texture": "#food"},
+				"up": {"uv": [0, 0, 8, 4], "rotation": 90, "texture": "#food"},
+				"down": {"uv": [0, 7, 8, 11], "rotation": 90, "texture": "#food"}
+			}
+		}
+	],
+	"display": {
+		"gui": {
+			"rotation": [32, 35, 0],
+			"translation": [0, 6.223, 0],
+			"scale": [1.292, 1.292, 1.292]
+		}
+	}
+}

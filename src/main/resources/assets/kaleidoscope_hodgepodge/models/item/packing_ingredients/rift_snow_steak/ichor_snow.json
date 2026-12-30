@@ -1,0 +1,31 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"particle": "kaleidoscope_sift:block/rift_snow_steak",
+		"food": "kaleidoscope_sift:block/rift_snow_steak"
+	},
+	"elements": [
+		{
+			"name": "ichor_snow",
+			"from": [6.5, 0, 6.5],
+			"to": [9.5, 3, 9.5],
+			"faces": {
+				"north": {"uv": [0, 13, 3, 16], "texture": "#food"},
+				"east": {"uv": [6, 13, 9, 16], "texture": "#food"},
+				"south": {"uv": [0, 13, 3, 16], "texture": "#food"},
+				"west": {"uv": [6, 13, 9, 16], "texture": "#food"},
+				"up": {"uv": [11, 0, 14, 3], "rotation": 180, "texture": "#food"},
+				"down": {"uv": [3, 13, 6, 16], "texture": "#food"}
+			}
+		}
+	],
+	"display": {
+		"gui": {
+			"rotation": [32, 35, 0],
+			"translation": [0, 8.338, 0],
+			"scale": [1.765, 1.765, 1.765]
+		}
+	}
+}

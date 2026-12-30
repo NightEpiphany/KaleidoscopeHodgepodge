@@ -1,0 +1,28 @@
+{
+  "format_version": "26.3",
+  "ambientocclusion": false,
+  "texture_size": [32, 32],
+  "textures": {"food": "kaleidoscope_sift:block/chard_wrapped_slabber", "particle": "#food"},
+  "elements": [
+    {
+      "name": "seared_slice",
+      "from": [5.5, 0, 4],
+      "to": [10.5, 1, 12],
+      "faces": {
+        "north": {"uv": [7.5, 13, 10, 13.5], "texture": "#food"},
+        "east": {"uv": [7.5, 14.5, 11.5, 15], "texture": "#food"},
+        "south": {"uv": [10, 13, 12.5, 13.5], "texture": "#food"},
+        "west": {"uv": [11.5, 14.5, 15.5, 15], "texture": "#food"},
+        "up": {"uv": [0, 12, 2.5, 16], "texture": "#food", "rotation": 180},
+        "down": {"uv": [0, 12, 2.5, 16], "texture": "#food"}
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [37, 32, 0],
+      "translation": [0, 8.283, 0],
+      "scale": [1.383, 1.383, 1.383]
+    }
+  }
+}

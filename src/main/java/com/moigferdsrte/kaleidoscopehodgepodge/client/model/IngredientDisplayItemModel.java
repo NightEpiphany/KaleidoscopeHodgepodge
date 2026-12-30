@@ -2,11 +2,11 @@ package com.moigferdsrte.kaleidoscopehodgepodge.client.model;
 
 import com.mojang.serialization.MapCodec;
 import com.moigferdsrte.kaleidoscopehodgepodge.KaleidoscopeHodgepodge;
+import com.moigferdsrte.kaleidoscopehodgepodge.core.PackingIngredientRegistry;
 import com.moigferdsrte.kaleidoscopehodgepodge.init.KHDataComponents;
 import com.moigferdsrte.kaleidoscopehodgepodge.init.PackingIngredients;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.item.CuboidItemModelWrapper;
 import net.minecraft.client.renderer.item.ItemModel;
@@ -56,13 +56,9 @@ public final class IngredientDisplayItemModel implements ItemModel {
 
         @Override
         public @NonNull ItemModel bake(ItemModel.@NonNull BakingContext context, @NonNull Matrix4fc transformation) {
-            Map<String, ItemModel> models = new HashMap<>();
-            for (PackingIngredients ingredient : PackingIngredients.values()) {
-                if (
-                        ingredient.getSrcFoodIds().stream().anyMatch(s -> s.getNamespace().equals("kaleidoscope_nether")) && !FabricLoader.getInstance().isModLoaded("kaleidoscope_nether")
-                                || ingredient.getSrcFoodIds().stream().anyMatch(s -> s.getNamespace().equals("kaleidoscope_end")) && !FabricLoader.getInstance().isModLoaded("kaleidoscope_end")
-                )
-                    continue;
+            var activeIngredients = PackingIngredientRegistry.all().values();
+            Map<String, ItemModel> models = HashMap.newHashMap(activeIngredients.size());
+            for (PackingIngredients ingredient : activeIngredients) {
                 models.put(ingredient.getResourceLoc(), model(ingredient).bake(context, transformation));
             }
             return new IngredientDisplayItemModel(Map.copyOf(models), fallbackModel().bake(context, transformation));
@@ -70,7 +66,7 @@ public final class IngredientDisplayItemModel implements ItemModel {
 
         @Override
         public void resolveDependencies(ResolvableModel.@NonNull Resolver resolver) {
-            for (PackingIngredients ingredient : PackingIngredients.values()) {
+            for (PackingIngredients ingredient : PackingIngredientRegistry.all().values()) {
                 model(ingredient).resolveDependencies(resolver);
             }
             fallbackModel().resolveDependencies(resolver);

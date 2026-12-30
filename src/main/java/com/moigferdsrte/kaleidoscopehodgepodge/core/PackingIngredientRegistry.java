@@ -5,38 +5,44 @@ import com.moigferdsrte.kaleidoscopehodgepodge.init.PackingIngredients;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.resources.Identifier;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * 食材模型实际注册类
  * @see PackingIngredients
  */
 public final class PackingIngredientRegistry {
+    private static final Set<String> OPTIONAL_SOURCES = Set.of(Compat.KN, Compat.KE, Compat.KCH, Compat.KS);
     private static final Map<Identifier, PackingIngredients> BY_ID;
     private static final Map<Identifier, List<PackingIngredients>> BY_SOURCE;
 
     static {
-        Map<Identifier, PackingIngredients> ids = new java.util.HashMap<>();
-        Map<Identifier, java.util.ArrayList<PackingIngredients>> sources = new java.util.HashMap<>();
-        for (PackingIngredients ingredient : PackingIngredients.values()) {
-            if (
-                    ingredient.getSrcFoodIds().stream().anyMatch(s -> s.getNamespace().equals(Compat.KN)) && !FabricLoader.getInstance().isModLoaded(Compat.KN)
-                            || ingredient.getSrcFoodIds().stream().anyMatch(s -> s.getNamespace().equals(Compat.KE)) && !FabricLoader.getInstance().isModLoaded(Compat.KE)
-                            || ingredient.getSrcFoodIds().stream().anyMatch(s -> s.getNamespace().equals(Compat.KCH)) && !FabricLoader.getInstance().isModLoaded(Compat.KCH)
-            )
+        FabricLoader loader = FabricLoader.getInstance();
+        PackingIngredients[] ingredients = PackingIngredients.values();
+        Map<Identifier, PackingIngredients> ids = LinkedHashMap.newLinkedHashMap(ingredients.length);
+        Map<Identifier, List<PackingIngredients>> sources = HashMap.newHashMap(ingredients.length);
+        for (PackingIngredients ingredient : ingredients) {
+            if (ingredient.getSrcFoodIds().stream().map(Identifier::getNamespace)
+                    .anyMatch(mod -> OPTIONAL_SOURCES.contains(mod) && !loader.isModLoaded(mod))) {
                 continue;
+            }
             ids.put(ingredient.getId(), ingredient);
             for (Identifier sourceId : ingredient.getSrcFoodIds()) {
-                sources.computeIfAbsent(sourceId, ignored -> new java.util.ArrayList<>()).add(ingredient);
+                sources.computeIfAbsent(sourceId, ignored -> new ArrayList<>(PackingBagContents.MAX_INGREDIENTS))
+                        .add(ingredient);
             }
         }
         BY_ID = Collections.unmodifiableMap(ids);
-        Map<Identifier, List<PackingIngredients>> frozenSources = new java.util.HashMap<>();
-        sources.forEach((id, values) -> frozenSources.put(id, List.copyOf(values)));
-        BY_SOURCE = Collections.unmodifiableMap(frozenSources);
+        sources.replaceAll((id, values) -> List.copyOf(values));
+        BY_SOURCE = Collections.unmodifiableMap(sources);
     }
 
     public static Optional<PackingIngredients> byId(Identifier id) {
@@ -58,7 +64,7 @@ public final class PackingIngredientRegistry {
     public static List<Identifier> sourceIdsFor(List<Identifier> ingredientIds) {
         return ingredientIds.stream()
                 .map(BY_ID::get)
-                .filter(java.util.Objects::nonNull)
+                .filter(Objects::nonNull)
                 .flatMap(ingredient -> ingredient.getSrcFoodIds().stream())
                 .distinct()
                 .toList();

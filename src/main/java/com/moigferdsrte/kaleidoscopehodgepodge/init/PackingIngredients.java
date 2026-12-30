@@ -125,7 +125,24 @@ public enum PackingIngredients {
     RICE_ROLL_WHITE_SAUCE_DECO(SuitableFor.BOTH, "rice_roll_white_sauce_deco", chineseCookeryId("red_rice_roll"), new Size(4, 2, 4), 1, false),
     RICE_ROLL_BLACK_SAUCE_DECO(SuitableFor.BOTH, "rice_roll_black_sauce_deco", chineseCookeryId("red_rice_roll"), new Size(4, 2, 4), 1, false),
     SICHUAN_BOILED_FISH(SuitableFor.BOTH, "sichuan_boiled_fish", chineseCookeryId("sichuan_boiled_fish"), new Size(11, 1, 8), 2),
-    SICHUAN_BOILED_PORK_SLICES(SuitableFor.BOTH, "sichuan_boiled_pork_slices", chineseCookeryId("sichuan_boiled_pork_slices"), new Size(4, 1, 4), 6)
+    SICHUAN_BOILED_PORK_SLICES(SuitableFor.BOTH, "sichuan_boiled_pork_slices", chineseCookeryId("sichuan_boiled_pork_slices"), new Size(4, 1, 4), 6),
+    // Kaleidoscope Sift
+    CORAL_SHORTCAKE(SuitableFor.BOTH, "coral_shortcake", siftCookeryId("coral_shortcake_plate"), new Size(4, 3, 8), 4),
+    STEAMED_CHARD_ROLL(SuitableFor.BOTH, "steamed_chard_roll", siftCookeryId("steamed_chard_roll_plate"), new Size(4, 4, 8), 4),
+    RIFT_STEAK(SuitableFor.BOTH, "rift_steak", siftCookeryId("rift_snow_steak"), new Size(11, 3, 7), 1, 3),
+    ICHOR_SNOW(SuitableFor.BOTH, "ichor_snow", siftCookeryId("rift_snow_steak"), new Size(3, 3, 3), 5, false),
+    BLUBBY_BERRY_CLUSTER(SuitableFor.BOTH, "blubby_berry_cluster", siftCookeryId("rift_snow_steak"), new Size(4, 3, 3), 1),
+    LEAFY_BLUBBY_BERRY(SuitableFor.BOTH, "leafy_blubby_berry", siftCookeryId("rift_snow_steak"), new Size(2, 3, 2), 1),
+    BLUBBY_BERRY(SuitableFor.BOTH, "blubby_berry", siftCookeryId("rift_snow_steak"), new Size(2, 2, 2), 1),
+    SLABBER_ROLL_ON_CHARD(SuitableFor.BOTH, "slabber_roll_on_chard", siftCookeryId("chard_wrapped_slabber"), new Size(7, 4, 10), 1),
+    SLABBER_ROLL(SuitableFor.BOTH, "slabber_roll", siftCookeryId("chard_wrapped_slabber"), new Size(4, 4, 8), 2),
+    SEARED_SLABBER_SLICE(SuitableFor.BOTH, "seared_slabber_slice", siftCookeryId("chard_wrapped_slabber"), new Size(5, 1, 8), 6),
+    SAUCER_PANCAKE(SuitableFor.BOTH, "saucer_pancake", siftCookeryId("saucer_berry_pancakes"), new Size(10, 2, 10), 1),
+    BERRY_PANCAKE(SuitableFor.BOTH, "berry_pancake", siftCookeryId("saucer_berry_pancakes"), new Size(10, 2, 10), 1),
+    BERRY_JAM_PANCAKE(SuitableFor.BOTH, "berry_jam_pancake", siftCookeryId("saucer_berry_pancakes"), new Size(10, 2, 10), 1),
+    RED_BLUBBY_BERRY(SuitableFor.BOTH, "red_blubby_berry", siftCookeryId("saucer_berry_pancakes"), new Size(2, 2, 2), 3),
+    BLUE_BLUBBY_BERRY(SuitableFor.BOTH, "blue_blubby_berry", siftCookeryId("saucer_berry_pancakes"), new Size(2, 2, 2), 2),
+    SAUCER_BLOSSOM(SuitableFor.BOTH, "saucer_blossom", siftCookeryId("saucer_berry_pancakes"), new Size(5, 1, 5), 1, false)
     ;
 
 
@@ -241,7 +258,7 @@ public enum PackingIngredients {
 
     private static Map<Identifier, Integer> createCountOverrides(
             String ingredientId, List<Identifier> srcFoodIds, StoreUnit[] overrides) {
-        Map<Identifier, Integer> result = new HashMap<>();
+        Map<Identifier, Integer> result = HashMap.newHashMap(overrides.length);
         for (StoreUnit override : overrides) {
             if (!srcFoodIds.contains(override.str())) {
                 throw new IllegalArgumentException("Count override source is not registered for " + ingredientId
@@ -288,6 +305,10 @@ public enum PackingIngredients {
 
     private static List<Identifier> chineseCookeryIds(String... paths) {
         return Arrays.stream(paths).map(PackingIngredients::chineseCookeryId).toList();
+    }
+
+    private static Identifier siftCookeryId(String path) {
+        return Identifier.fromNamespaceAndPath(Compat.KS, path);
     }
 
     private static Identifier cookeryId(String path) {

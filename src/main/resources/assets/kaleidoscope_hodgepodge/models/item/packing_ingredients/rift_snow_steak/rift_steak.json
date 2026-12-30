@@ -1,0 +1,77 @@
+{
+  "format_version": "26.3",
+  "ambientocclusion": false,
+  "texture_size": [16, 16],
+  "textures": {"food": "kaleidoscope_sift:block/rift_snow_steak", "particle": "#food"},
+  "elements": [
+    {
+      "name": "steak",
+      "from": [11.5, 0, 5.5],
+      "to": [13.5, 3, 9.5],
+      "faces": {
+        "north": {"uv": [0, 7, 2, 10], "texture": "#food"},
+        "east": {"uv": [0, 10, 4, 13], "texture": "#food"},
+        "south": {"uv": [9, 7, 11, 10], "texture": "#food"},
+        "up": {"uv": [0, 2, 2, 6], "texture": "#food", "rotation": 180},
+        "down": {"uv": [0, 2, 2, 6], "texture": "#food", "rotation": 180}
+      }
+    },
+    {
+      "name": "steak",
+      "from": [8.5, 0, 4.5],
+      "to": [11.5, 3, 10.5],
+      "faces": {
+        "north": {"uv": [2, 7, 5, 10], "texture": "#food"},
+        "east": {"uv": [0, 10, 6, 13], "texture": "#food"},
+        "west": {"uv": [0, 10, 6, 13], "texture": "#food"},
+        "up": {"uv": [2, 1, 5, 7], "texture": "#food", "rotation": 180},
+        "south": {"uv": [6, 7, 9, 10], "texture": "#food"},
+        "down": {"uv": [2, 1, 5, 7], "texture": "#food", "rotation": 180}
+      }
+    },
+    {
+      "name": "steak",
+      "from": [5.5, 0, 5.5],
+      "to": [8.5, 3, 11.5],
+      "faces": {
+        "north": {"uv": [5, 7, 8, 10], "texture": "#food"},
+        "south": {"uv": [3, 7, 6, 10], "texture": "#food"},
+        "west": {"uv": [0, 10, 6, 13], "texture": "#food"},
+        "up": {"uv": [5, 0, 8, 6], "texture": "#food", "rotation": 180},
+        "east": {"uv": [0, 10, 6, 13], "texture": "#food"},
+        "down": {"uv": [5, 0, 8, 6], "texture": "#food", "rotation": 180}
+      }
+    },
+    {
+      "name": "steak",
+      "from": [3.5, 0, 6.5],
+      "to": [5.5, 3, 11.5],
+      "faces": {
+        "north": {"uv": [8, 7, 10, 10], "texture": "#food"},
+        "south": {"uv": [1, 7, 3, 10], "texture": "#food"},
+        "west": {"uv": [0, 10, 5, 13], "texture": "#food"},
+        "up": {"uv": [8, 0, 10, 5], "texture": "#food", "rotation": 180},
+        "down": {"uv": [8, 0, 10, 5], "texture": "#food", "rotation": 180}
+      }
+    },
+    {
+      "name": "steak",
+      "from": [2.5, 0, 7.5],
+      "to": [3.5, 3, 10.5],
+      "faces": {
+        "north": {"uv": [10, 7, 11, 10], "texture": "#food"},
+        "south": {"uv": [0, 7, 1, 10], "texture": "#food"},
+        "west": {"uv": [0, 10, 3, 13], "texture": "#food"},
+        "up": {"uv": [10, 1, 11, 4], "texture": "#food", "rotation": 180},
+        "down": {"uv": [10, 1, 11, 4], "texture": "#food", "rotation": 180}
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [32, 35, 0],
+      "translation": [0, 4.962, 0],
+      "scale": [0.9, 0.9, 0.9]
+    }
+  }
+}

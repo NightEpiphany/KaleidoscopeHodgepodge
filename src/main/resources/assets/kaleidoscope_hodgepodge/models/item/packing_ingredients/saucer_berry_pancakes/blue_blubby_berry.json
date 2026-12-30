@@ -1,0 +1,28 @@
+{
+  "format_version": "26.3",
+  "ambientocclusion": false,
+  "texture_size": [32, 32],
+  "textures": {"food": "kaleidoscope_sift:block/saucer_berry_pancakes", "particle": "#food"},
+  "elements": [
+    {
+      "name": "blubby_berry",
+      "from": [7, 0, 7],
+      "to": [9, 2, 9],
+      "faces": {
+        "north": {"uv": [10.5, 10, 11.5, 11], "texture": "#food"},
+        "east": {"uv": [11.5, 10, 12.5, 11], "texture": "#food"},
+        "south": {"uv": [10.5, 10, 11.5, 11], "texture": "#food"},
+        "west": {"uv": [11.5, 10, 12.5, 11], "texture": "#food"},
+        "up": {"uv": [10.5, 9, 11.5, 10], "texture": "#food", "rotation": 180},
+        "down": {"uv": [10.5, 10, 11.5, 11], "texture": "#food"}
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [32, 35, 0],
+      "translation": [0, 14.885, 0],
+      "scale": [2.508, 2.508, 2.508]
+    }
+  }
+}

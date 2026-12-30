@@ -51,6 +51,16 @@ repositories {
 	}
 	maven {
 		url = URI("https://cursemaven.com")
+		content { includeGroup("curse.maven") }
+	}
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "GeckoLib"
+				url = URI("https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/")
+			}
+		}
+		filter { includeGroupAndSubgroups("com.geckolib") }
 	}
 }
 
@@ -68,6 +78,9 @@ dependencies {
 	implementation("mezz.jei:jei-${providers.gradleProperty("jei_version").get()}")
 	implementation("curse.maven:kaleidoscopechinesefood-refabricated-1674961:10622282")
 	implementation("curse.maven:kaleidoscope-world-liquor-refabricated-1693193:10681028")
+	implementation("curse.maven:kaleidoscope-sift-1888709:10500424")
+	implementation("maven.modrinth:j0IfTxBq:e21xKDW5")
+	implementation("com.geckolib:geckolib-fabric-${providers.gradleProperty("minecraft_version").get()}:${providers.gradleProperty("geckolib_version").get()}")
 	testImplementation("org.junit.jupiter:junit-jupiter:5.12.2")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 	// Mezz config

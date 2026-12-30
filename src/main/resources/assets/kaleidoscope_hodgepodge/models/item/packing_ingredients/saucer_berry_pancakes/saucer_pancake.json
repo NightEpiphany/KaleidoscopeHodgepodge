@@ -1,0 +1,52 @@
+{
+  "format_version": "26.3",
+  "ambientocclusion": false,
+  "texture_size": [32, 32],
+  "textures": {"food": "kaleidoscope_sift:block/saucer_berry_pancakes", "particle": "#food"},
+  "elements": [
+    {
+      "name": "pancake",
+      "from": [3, 0, 5],
+      "to": [13, 2, 11],
+      "faces": {
+        "north": {"uv": [0, 5, 5, 6], "texture": "#food"},
+        "east": {"uv": [1, 7, 4, 8], "texture": "#food"},
+        "south": {"uv": [0, 6, 5, 7], "texture": "#food"},
+        "west": {"uv": [1, 8, 4, 9], "texture": "#food"},
+        "up": {"uv": [0, 1, 5, 4], "texture": "#food", "rotation": 180},
+        "down": {"uv": [0, 10, 5, 13], "texture": "#food"}
+      }
+    },
+    {
+      "name": "pancake",
+      "from": [5, 0, 11],
+      "to": [11, 2, 13],
+      "faces": {
+        "east": {"uv": [0, 7, 1, 8], "texture": "#food"},
+        "south": {"uv": [1, 6, 4, 7], "texture": "#food"},
+        "west": {"uv": [4, 8, 5, 9], "texture": "#food"},
+        "up": {"uv": [1, 0, 4, 1], "texture": "#food", "rotation": 180},
+        "down": {"uv": [1, 9, 4, 10], "texture": "#food"}
+      }
+    },
+    {
+      "name": "pancake",
+      "from": [5, 0, 3],
+      "to": [11, 2, 5],
+      "faces": {
+        "north": {"uv": [1, 5, 4, 6], "texture": "#food"},
+        "east": {"uv": [4, 7, 5, 8], "texture": "#food"},
+        "west": {"uv": [0, 8, 1, 9], "texture": "#food"},
+        "up": {"uv": [1, 4, 4, 5], "texture": "#food", "rotation": 180},
+        "down": {"uv": [1, 13, 4, 14], "texture": "#food"}
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [32, 35, 0],
+      "translation": [0, 5.001, 0],
+      "scale": [0.842, 0.842, 0.842]
+    }
+  }
+}

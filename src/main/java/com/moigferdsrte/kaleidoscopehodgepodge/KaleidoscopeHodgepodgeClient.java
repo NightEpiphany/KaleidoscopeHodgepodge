@@ -50,6 +50,7 @@ public final class KaleidoscopeHodgepodgeClient implements ClientModInitializer 
         BlockEntityRenderers.register(KHBlockEntities.FEAST, HodgepodgeFeastBlockEntityRenderer::new);
         BlockEntityRenderers.register(KHBlockEntities.RECIPE, HodgepodgeRecipeBlockEntityRenderer::new);
         BlockEntityRenderers.register(KHBlockEntities.TEA_TRAY, TeaTrayBlockEntityRenderer::new);
+        TeaTrayBlockEntityRenderer.registerOptionalCupModels();
         MenuScreens.register(KHMenus.LUNCH_BOX, LunchBoxScreen::new);
         FeastPlacementOutline.register();
         PackingBagRotationClientHandler.register();

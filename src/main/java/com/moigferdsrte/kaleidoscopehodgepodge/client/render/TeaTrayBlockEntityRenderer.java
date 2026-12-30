@@ -12,10 +12,14 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.item.ClientItem;
+import net.minecraft.client.renderer.item.EmptyModel;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -29,6 +33,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Environment(EnvType.CLIENT)
@@ -41,12 +46,32 @@ public final class TeaTrayBlockEntityRenderer implements BlockEntityRenderer<Tea
 
     private static final Set<String> KE_CUP_MODELS = Set.of("void_tea", "ender_mint_tea", "ender_dragon_tea", "chorus_flower_tea");
 
+    private static final Set<String> KS_CUP_MODELS = Set.of("whisper_tea");
+
     private final ItemModelResolver resolver;
 
     public static final String TEA_LOC_PREFIX = "tea_cups/";
 
     public TeaTrayBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
         resolver = context.itemModelResolver();
+    }
+
+    public static void registerOptionalCupModels() {
+        Set<Identifier> unavailable = HashSet.newHashSet(
+                KCH_CUP_MODELS.size() + KE_CUP_MODELS.size() + KS_CUP_MODELS.size());
+        addUnavailableCupModels(unavailable, Compat.KCH, KCH_CUP_MODELS);
+        addUnavailableCupModels(unavailable, Compat.KE, KE_CUP_MODELS);
+        addUnavailableCupModels(unavailable, Compat.KS, KS_CUP_MODELS);
+        if (unavailable.isEmpty()) return;
+
+        // Skip texture dependencies for cups supplied by absent add-ons.
+        ModelLoadingPlugin.register(plugin -> plugin.modifyItemModelOnLoad().register((model, context) ->
+                unavailable.contains(context.itemId()) ? new ClientItem(new EmptyModel.Unbaked(), model.properties()) : model));
+    }
+
+    private static void addUnavailableCupModels(Set<Identifier> unavailable, String modId, Set<String> cupModels) {
+        if (FabricLoader.getInstance().isModLoaded(modId)) return;
+        cupModels.forEach(name -> unavailable.add(KaleidoscopeHodgepodge.id(TEA_LOC_PREFIX + name)));
     }
 
     @Override
@@ -63,11 +88,10 @@ public final class TeaTrayBlockEntityRenderer implements BlockEntityRenderer<Tea
         for (TrayTeacup cup : entity.cups()) {
             ItemStack display = cup.tea();
             Identifier id = BuiltInRegistries.ITEM.getKey(display.getItem());
-            if (
-                    id.getNamespace().equals(KaleidoscopeCookery.MOD_ID) && KC_CUP_MODELS.contains(id.getPath()) ||
-                            id.getNamespace().equals(Compat.KE) && KE_CUP_MODELS.contains(id.getPath()) ||
-                            id.getNamespace().equals(Compat.KCH) && KCH_CUP_MODELS.contains(id.getPath())
-            ) {
+            if ((id.getNamespace().equals(KaleidoscopeCookery.MOD_ID) && KC_CUP_MODELS.contains(id.getPath()))
+                    || (id.getNamespace().equals(Compat.KE) && KE_CUP_MODELS.contains(id.getPath()))
+                    || (id.getNamespace().equals(Compat.KCH) && KCH_CUP_MODELS.contains(id.getPath()))
+                    || (id.getNamespace().equals(Compat.KS) && KS_CUP_MODELS.contains(id.getPath()))) {
                 display.set(DataComponents.ITEM_MODEL, KaleidoscopeHodgepodge.id(TEA_LOC_PREFIX + id.getPath()));
             }
             ItemStackRenderState model = state.cups[cup.slot()];
