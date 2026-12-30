@@ -1,4 +1,4 @@
-package com.moigferdsrte.kaleidoscopehodgepodge.compat.kaleidoscope_chonesefood.mixin;
+package com.moigferdsrte.kaleidoscopehodgepodge.compat.kaleidoscope_chinesefood.mixin;
 
 import com.bmt.kaleidoscope_chinesefood.block.MooncakeBlock;
 import com.moigferdsrte.kaleidoscopehodgepodge.api.PackingStackableBlock;
