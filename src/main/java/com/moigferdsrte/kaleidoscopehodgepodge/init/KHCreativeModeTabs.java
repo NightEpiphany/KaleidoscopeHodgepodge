@@ -3,14 +3,13 @@ package com.moigferdsrte.kaleidoscopehodgepodge.init;
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.moigferdsrte.kaleidoscopehodgepodge.KaleidoscopeHodgepodge;
-import com.moigferdsrte.kaleidoscopehodgepodge.compat.Compat;
 import com.moigferdsrte.kaleidoscopehodgepodge.core.BaggedIngredient;
 import com.moigferdsrte.kaleidoscopehodgepodge.core.PackingBagContents;
 import com.moigferdsrte.kaleidoscopehodgepodge.core.PackingBagService;
+import com.moigferdsrte.kaleidoscopehodgepodge.core.PackingIngredientRegistry;
 import com.moigferdsrte.kaleidoscopehodgepodge.item.LunchBoxItem;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -37,13 +36,7 @@ public final class KHCreativeModeTabs {
                     .title(Component.translatable("item_group.kaleidoscope_hodgepodge.main"))
                     .icon(() -> filledBag(PackingIngredients.values()[0]))
                     .displayItems((_, output) -> {
-                        for (PackingIngredients ingredient : PackingIngredients.values()) {
-                            if (
-                                    ingredient.getSrcFoodIds().stream().anyMatch(s -> s.getNamespace().equals(Compat.KN)) && !FabricLoader.getInstance().isModLoaded(Compat.KN)
-                                    || ingredient.getSrcFoodIds().stream().anyMatch(s -> s.getNamespace().equals(Compat.KE)) && !FabricLoader.getInstance().isModLoaded(Compat.KE)
-                                    || ingredient.getSrcFoodIds().stream().anyMatch(s -> s.getNamespace().equals(Compat.KCH)) && !FabricLoader.getInstance().isModLoaded(Compat.KCH)
-                            )
-                                continue;
+                        for (PackingIngredients ingredient : PackingIngredientRegistry.all().values()) {
                             output.accept(filledBag(ingredient));
                         }
                     })

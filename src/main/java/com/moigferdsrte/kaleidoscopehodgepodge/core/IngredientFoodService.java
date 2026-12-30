@@ -1,6 +1,7 @@
 package com.moigferdsrte.kaleidoscopehodgepodge.core;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.block.food.FoodBiteBlock;
+import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.PlateRegistry;
 import com.moigferdsrte.kaleidoscopehodgepodge.api.Service;
 import com.moigferdsrte.kaleidoscopehodgepodge.init.PackingIngredients;
 import com.moigferdsrte.kaleidoscopehodgepodge.mixin.accessor.FoodBiteBlockAccessor;
@@ -36,6 +37,13 @@ public final class IngredientFoodService {
         }
         Identifier sourceId = BuiltInRegistries.BLOCK.getKey(source);
         ItemStack sourceItem = BuiltInRegistries.ITEM.getValue(sourceId).getDefaultInstance();
+        // 单一食物拼盘的营养和效果可能只在每次取出的食物上。
+        if (!sourceItem.has(DataComponents.FOOD) && !sourceItem.has(DataComponents.CONSUMABLE)) {
+            var plate = PlateRegistry.PLATE_DATA_MAP.get(sourceId);
+            if (plate != null && plate.getServingItems().size() == 1) {
+                sourceItem = plate.getServingItems().getFirst().get().getDefaultInstance();
+            }
+        }
         return snapshot(sourceItem.get(DataComponents.FOOD), sourceItem.get(DataComponents.CONSUMABLE));
     }
 

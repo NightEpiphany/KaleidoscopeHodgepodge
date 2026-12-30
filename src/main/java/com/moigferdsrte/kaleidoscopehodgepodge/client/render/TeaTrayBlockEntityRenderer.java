@@ -39,12 +39,13 @@ import java.util.Set;
 @Environment(EnvType.CLIENT)
 public final class TeaTrayBlockEntityRenderer implements BlockEntityRenderer<TeaTrayBlockEntity, TeaTrayRenderState> {
 
-    private static final Set<String> KC_CUP_MODELS = Set.of("barley_tea", "biluochun", "butter_tea",
-            "flower_tea", "mystery_tea", "oolong", "sakura_fubuki", "tieguanyin", "empty_cup", "snowcap_tea");
+    private static final Set<String> KC_CUP_MODELS = Set.of("barley_tea", "biluochun", "butter_tea", "flower_tea", "mystery_tea", "oolong", "sakura_fubuki", "tieguanyin", "empty_cup", "snowcap_tea");
 
     private static final Set<String> KCH_CUP_MODELS = Set.of("hk_milk_tea", "dianhong_tea");
 
     private static final Set<String> KE_CUP_MODELS = Set.of("void_tea", "ender_mint_tea", "ender_dragon_tea", "chorus_flower_tea");
+
+    private static final Set<String> KS_CUP_MODELS = Set.of("whisper_tea");
 
     private final ItemModelResolver resolver;
 
@@ -55,12 +56,15 @@ public final class TeaTrayBlockEntityRenderer implements BlockEntityRenderer<Tea
     }
 
     public static void registerOptionalCupModels() {
-        Set<Identifier> unavailable = HashSet.newHashSet(KCH_CUP_MODELS.size() + KE_CUP_MODELS.size());
+        Set<Identifier> unavailable = HashSet.newHashSet(KCH_CUP_MODELS.size() + KE_CUP_MODELS.size() + KS_CUP_MODELS.size());
         if (!FabricLoader.getInstance().isModLoaded(Compat.KCH)) {
             KCH_CUP_MODELS.forEach(name -> unavailable.add(KaleidoscopeHodgepodge.id(TEA_LOC_PREFIX + name)));
         }
         if (!FabricLoader.getInstance().isModLoaded(Compat.KE)) {
             KE_CUP_MODELS.forEach(name -> unavailable.add(KaleidoscopeHodgepodge.id(TEA_LOC_PREFIX + name)));
+        }
+        if (!FabricLoader.getInstance().isModLoaded(Compat.KS)) {
+            KS_CUP_MODELS.forEach(name -> unavailable.add(KaleidoscopeHodgepodge.id(TEA_LOC_PREFIX + name)));
         }
         if (unavailable.isEmpty()) return;
 
@@ -86,6 +90,7 @@ public final class TeaTrayBlockEntityRenderer implements BlockEntityRenderer<Tea
             if (
                     id.getNamespace().equals(KaleidoscopeCookery.MOD_ID) && KC_CUP_MODELS.contains(id.getPath()) ||
                             id.getNamespace().equals(Compat.KE) && KE_CUP_MODELS.contains(id.getPath()) ||
+                            id.getNamespace().equals(Compat.KS) && KS_CUP_MODELS.contains(id.getPath()) ||
                             id.getNamespace().equals(Compat.KCH) && KCH_CUP_MODELS.contains(id.getPath())
             ) {
                 display.set(DataComponents.ITEM_MODEL, KaleidoscopeHodgepodge.id(TEA_LOC_PREFIX + id.getPath()));

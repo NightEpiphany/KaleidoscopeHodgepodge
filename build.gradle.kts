@@ -46,6 +46,21 @@ repositories {
 		url = URI("https://raw.githubusercontent.com/Fuzss/modresources/main/maven/")
 	}
 	maven {
+		url = URI("https://cursemaven.com")
+		content {
+			includeGroup("curse.maven")
+		}
+	}
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "GeckoLib"
+				url = URI("https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/")
+			}
+		}
+		filter { includeGroupAndSubgroups("com.geckolib") }
+	}
+	maven {
 		// location of the maven that hosts JEI files since January 2023
 		name = "Jared's maven"
 		url = URI("https://maven.blamejared.com/")
@@ -63,7 +78,11 @@ dependencies {
 	implementation ("maven.modrinth:kaleidoscope-tavern-refabricated:${providers.gradleProperty("kaleidoscope_tavern_version").get()}-fabric+mc${providers.gradleProperty("minecraft_version").get()}")
 	implementation ("maven.modrinth:kaleidoscope-nether-refabricated:${providers.gradleProperty("kaleidoscope_nether_version").get()}-fabric+mc${providers.gradleProperty("minecraft_version").get()}")
 	implementation ("maven.modrinth:kaleidoscope-end-refabricated:${providers.gradleProperty("kaleidoscope_end_version").get()}-fabric+mc${providers.gradleProperty("minecraft_version").get()}")
+	implementation ("curse.maven:kaleidoscope-sift-1888709:10626327")
+	// Mielon's The Sift
+	implementation("maven.modrinth:j0IfTxBq:PRCcatAv")
 	implementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
+	implementation("com.geckolib:geckolib-fabric-${providers.gradleProperty("minecraft_version").get()}:${providers.gradleProperty("gekcolib_version").get()}")
 	// Kaleidoscope Cookery declares this as a required runtime dependency.
 	implementation("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${providers.gradleProperty("forge_config_api_version").get()}")
 	runtimeOnly("mezz.jei:jei-${providers.gradleProperty("jei_version").get()}")
