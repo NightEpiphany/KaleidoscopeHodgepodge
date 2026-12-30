@@ -10,6 +10,7 @@
     "PlateBlockMixin",
     "NormalRecipeRecordTransferMixin",
     "PotBlockEntityMixin",
+    "RecipeBinderItemMixin",
     "StockpotBlockEntityMixin",
     "accessor.FoodBiteBlockAccessor",
     "accessor.PlateBlockAccessor",
@@ -24,6 +25,7 @@
   },
   "client": [
     "client.GuiGraphicsExtractorMixin",
-    "client.HumanoidModelMixin"
+    "client.HumanoidModelMixin",
+    "client.RecipeBinderPreviewMixin"
   ]
 }
