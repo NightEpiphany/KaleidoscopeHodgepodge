@@ -45,7 +45,7 @@
 		"java": ">=25",
 		"fabric-api": ">=0.169",
 		"forgeconfigapiport": "*",
-		"kaleidoscope_cookery": ">=1.8.0"
+		"kaleidoscope_cookery": ">=1.8.0.3-fabric"
 	},
 	"suggests": {
 		"sodium": "*",
