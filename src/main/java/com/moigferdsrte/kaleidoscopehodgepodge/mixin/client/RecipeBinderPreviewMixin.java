@@ -1,6 +1,6 @@
 package com.moigferdsrte.kaleidoscopehodgepodge.mixin.client;
 
-import com.github.ysbbbbbb.kaleidoscopecookery.client.gui.overlay.RecipeBinderOverlay;
+import com.github.ysbbbbbb.kaleidoscopecookery.client.event.gui.overlay.RecipeBinderOverlay;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.tooltip.ClientRecipeBinderTooltip;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.RecipeItem;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -11,6 +11,7 @@ import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
+@SuppressWarnings("all")
 @Mixin({RecipeBinderOverlay.class, ClientRecipeBinderTooltip.class})
 public abstract class RecipeBinderPreviewMixin {
     @WrapOperation(
